@@ -1,0 +1,28 @@
+FUNC_myFunc:
+  param_d b
+  param_d a
+t0 = a
+t1 = b
+t2 = t0 + t1
+sumatorio = t2
+t3 = 1111
+OUTPUT t3
+t4 = sumatorio
+OUTPUT t4
+t5 = 1111
+OUTPUT t5
+t6 = sumatorio
+return t6
+END FUNC myFunc
+t7 = INPUT
+i1 = t7
+t8 = INPUT
+i2 = t8
+t9 = i1
+t10 = i2
+param_e t9
+param_e t10
+t11 = call myFunc, 2
+res = t11
+t12 = res
+OUTPUT t12

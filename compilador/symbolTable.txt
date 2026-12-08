@@ -1,0 +1,10 @@
+Todos los ￃﾡmbitos:
+ￃﾁmbito: 1
+  result : VarSymbol{result, INT, scope=1}
+  sumon1 : VarSymbol{sumon1, INT, scope=1}
+  sumon3 : VarSymbol{sumon3, INT, scope=1}
+  sumon2 : VarSymbol{sumon2, INT, scope=1}
+  i : VarSymbol{i, INT, scope=1}
+  sumon5 : VarSymbol{sumon5, INT, scope=1}
+  sumon4 : VarSymbol{sumon4, INT, scope=1}
+  sumon6 : VarSymbol{sumon6, INT, scope=1}

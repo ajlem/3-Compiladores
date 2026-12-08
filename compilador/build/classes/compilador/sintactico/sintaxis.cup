@@ -1,0 +1,424 @@
+package compilador.sintactico;
+
+import compilador.simbolos.*;
+import compilador.intermedio.TACGenerator;
+
+import java_cup.runtime.*;
+import java.util.*;
+
+/* Código del parser para inicializar la tabla de símbolos */
+parser code {:
+    private SymbolTable symTable;
+    private TACGenerator tacGen;
+    private ErrorRecovery errorRecovery;
+    
+    public void setSymbolTable(SymbolTable st) {
+        this.symTable = st;
+    }
+    
+    public void setTACGenerator(TACGenerator tg) {
+        this.tacGen = tg;
+    }
+    
+    public void setErrorRecovery(ErrorRecovery er) {
+        this.errorRecovery = er;
+        ASTNode.setErrorRecovery(er);
+    }
+    
+    public SymbolTable getSymbolTable() {
+        return symTable;
+    }
+    
+    public TACGenerator getTACGenerator() {
+        return tacGen;
+    }
+    
+    public ErrorRecovery getErrorRecovery() {
+        return errorRecovery;
+    }
+    
+    // Manejo de errores sintácticos
+    public void syntax_error(Symbol cur_token) {
+        int line = cur_token.left + 1;
+        int column = cur_token.right + 1;
+        
+      // Gestión mejorada de errores sintácticos
+        String tokenName = sym.terminalNames[cur_token.sym];
+        String message = "Token inesperado '" + tokenName + "'";
+        
+        if (errorRecovery != null) {
+            errorRecovery.reportSyntaxError(message, line, column);
+        } else {
+            System.err.println("Error de sintaxis en la línea " + line + ": " + message);
+        }
+    }
+    
+    // Se le llama cuando se detecta un error
+    public void report_error(String message, Object info) {
+        if (errorRecovery != null && info instanceof Symbol) {
+            Symbol s = (Symbol) info;
+            errorRecovery.reportSyntaxError(message, s.left + 1, s.right + 1);
+        }
+    }
+    
+    // Cuando nos topamos con un error del que no podemos recuperarnos
+    public void unrecovered_syntax_error(Symbol cur_token) {
+        int line = cur_token.left + 1;
+        if (errorRecovery != null) {
+            errorRecovery.reportSyntaxError("No se pudo recuperar de errores anteriores", line, -1);
+        }
+    }
+:}
+
+/* Terminales */
+terminal INT, BOOL, FLOAT, VOID;
+terminal PLUS, MINUS, MULT, DIV, ASSIGN, SEMI, COMMA, LPAREN, RPAREN, LBRACE, RBRACE, LBRACKET, RBRACKET;
+terminal LT, GT, EQ, NEQ;
+terminal AND, OR; // NUEVO
+terminal NEW; 
+terminal MAIN, WHILE, PIKA;
+terminal Integer NUM;
+terminal Float FNUM;
+terminal Boolean BVAL;
+terminal String ID;
+
+terminal CHAR;
+terminal CONST;
+terminal IF, ELSE;
+terminal FOR;
+terminal RETURN;
+terminal INPUT, OUTPUT;
+terminal Character CHARLIT;
+
+/* No terminales */
+non terminal ProgramNode program;
+non terminal MainBlockNode main_block;
+non terminal List<ASTNode> stmt_list;
+non terminal ASTNode stmt, decl;
+non terminal Type type;
+non terminal FuncDeclNode func_decl;
+non terminal List<Param> param_list, param_list_ne;
+non terminal ASTNode assign;
+non terminal ExprNode expr, term;
+non terminal List<ExprNode> expr_list, expr_list_ne;
+non terminal String relop;
+//non terminal CondNode cond;
+non terminal ExprNode cond;
+non terminal WhileNode while_loop;
+non terminal ArrayDeclNode array_decl;
+non terminal ArrayAccessNode array_access;
+
+
+non terminal ConstDeclNode const_decl;
+non terminal IfNode if_stmt;
+non terminal ForNode for_loop;
+non terminal ReturnNode return_stmt;
+non terminal FuncCallNode func_call;
+non terminal OutputNode output_stmt;
+non terminal List<ExprNode> arg_list, arg_list_ne;
+
+/* Precedencia */
+precedence left PLUS, MINUS;
+precedence left MULT, DIV;
+precedence left LT, GT, EQ, NEQ;
+
+precedence left OR;
+precedence left AND;
+
+/* Reglas gramaticales con acciones */
+
+// Programa principal: contiene el bloque principal
+program ::= main_block:mb
+            {: RESULT = new ProgramNode(mb, mbleft); :}
+            ;
+
+// Bloque principal: comienza con MAIN y contiene una lista de sentencias entre llaves
+main_block ::= MAIN:MAIN LBRACE stmt_list:sl RBRACE
+               {: RESULT = new MainBlockNode(sl, MAINleft); :}
+               ;
+
+// Lista de sentencias: una o más sentencias
+stmt_list ::= stmt_list:sl stmt:s
+              {: sl.add(s); RESULT = sl; :}
+            | stmt:s
+              {: List<ASTNode> list = new ArrayList<>();
+                 list.add(s);
+                 RESULT = list; :}
+            // Manejo de errores: ignora sentencias erróneas hasta el punto y coma
+            | stmt_list:sl error SEMI
+              {: RESULT = sl; :}
+            | error SEMI
+              {: RESULT = new ArrayList<ASTNode>(); :}
+            ;
+
+// Sentencia: puede ser declaración, asignación, bucle, condicional, etc.
+stmt ::= decl:d
+         {: RESULT = d; :}
+         | const_decl:cd
+         {: RESULT = cd; :}
+       | func_decl:fd
+         {: RESULT = fd; :}
+       | assign:a
+         {: RESULT = a; :}
+       | while_loop:wl
+         {: RESULT = wl; :}
+       | for_loop:fl
+         {: RESULT = fl; :}
+       | if_stmt:ifs
+         {: RESULT = ifs; :}
+       | return_stmt:rs
+         {: RESULT = rs; :}
+       | output_stmt:os
+         {: RESULT = os; :}
+       | array_decl:ad
+         {: RESULT = ad; :}
+       | SEMI:SEMI
+         {: RESULT = new ASTNode(SEMIleft) {
+                public void analyze(SymbolTable st) {}
+                public String generateTAC(TACGenerator tg) { return ""; }
+            }; :}
+       ;
+
+// Declaración de variable: tipo seguido de identificador y punto y coma, opcionalmente con inicialización
+decl ::= type:t ID:id SEMI
+         {: RESULT = new DeclNode(t, id, null, tleft); :}
+       | type:t ID:id ASSIGN expr:e SEMI
+         {: RESULT = new DeclNode(t, id, e, tleft); :}
+       ;
+
+// Declaración de constante: palabra clave const, tipo, identificador, asignación y punto y coma
+const_decl ::= CONST:CONST type:t ID:id ASSIGN expr:e SEMI
+               {: RESULT = new ConstDeclNode(t, id, e, CONSTleft); :}
+             ;
+
+// Tipos de datos: int, bool, float, char, void
+type ::= INT
+         {: RESULT = Type.INT; :}
+       | BOOL
+         {: RESULT = Type.BOOL; :}
+       | FLOAT
+         {: RESULT = Type.FLOAT; :}
+       | CHAR
+         {: RESULT = Type.CHAR; :}
+       | VOID
+         {: RESULT = Type.VOID; :}
+       ;
+
+// Declaración de función: palabra clave PIKA, tipo de retorno, nombre, parámetros y cuerpo
+func_decl ::= PIKA:PIKA type:t ID:id LPAREN param_list:pl RPAREN LBRACE stmt_list:sl RBRACE
+              {: RESULT = new FuncDeclNode(t, id, pl, sl, PIKAleft); :}
+            // Error en parámetros: función sin parámetros
+            | PIKA:PIKA type:t ID:id LPAREN error RPAREN LBRACE stmt_list:sl RBRACE
+              {: RESULT = new FuncDeclNode(t, id, new ArrayList<>(), sl, PIKAleft); :}
+            // Error en cuerpo: función con cuerpo vacío
+            | PIKA:PIKA type:t ID:id LPAREN param_list:pl RPAREN LBRACE error RBRACE
+              {: RESULT = new FuncDeclNode(t, id, pl, new ArrayList<>(), PIKAleft); :}
+              ;
+
+// Lista de parámetros: cero o más parámetros separados por coma
+param_list ::= /* vacío */
+               {: RESULT = new ArrayList<Param>(); :}
+             | param_list_ne:pl
+               {: RESULT = pl; :}
+             ;
+
+// Lista de parámetros no vacía: tipo e identificador, separados por coma
+param_list_ne ::= type:t ID:id
+                  {: List<Param> list = new ArrayList<>();
+                     list.add(new Param(t, id));
+                     RESULT = list; :}
+                | param_list_ne:pl COMMA type:t ID:id
+                  {: pl.add(new Param(t, id));
+                     RESULT = pl; :}
+                | param_list_ne:pl COMMA error
+                  {: RESULT = pl; :}
+                ;
+
+// Asignación: identificador o acceso a array, operador de asignación, expresión y punto y coma
+assign ::= ID:id ASSIGN expr:e SEMI
+           {: RESULT = new AssignNode(id, e, idleft); :}
+         | array_access:aa ASSIGN expr:e SEMI
+           {: RESULT = new AssignNode(aa, e, aaleft); :}
+         ;
+
+// Declaración de array: tipo, identificador, asignación y valores entre corchetes o con NEW
+array_decl ::= type:t ID:id ASSIGN LBRACKET expr_list:el RBRACKET SEMI
+               {: RESULT = new ArrayDeclNode(t, id, el, tleft); :}
+             | type:t ID:id ASSIGN NEW type:et LBRACKET NUM:n RBRACKET SEMI
+               {: RESULT = new ArrayDeclNode(t, id, n, tleft); :}
+             | type:t ID:id ASSIGN LBRACKET error RBRACKET SEMI
+               {: RESULT = new ArrayDeclNode(t, id, new ArrayList<>(), tleft); :}
+             ;
+
+// Lista de expresiones: cero o más expresiones separadas por coma
+expr_list ::= /* vacío */
+              {: RESULT = new ArrayList<ExprNode>(); :}
+            | expr_list_ne:el
+              {: RESULT = el; :}
+            ;
+
+// Lista de expresiones no vacía
+expr_list_ne ::= expr:e
+                 {: List<ExprNode> list = new ArrayList<>();
+                    list.add(e);
+                    RESULT = list; :}
+               | expr_list_ne:el COMMA expr:e
+                 {: el.add(e);
+                    RESULT = el; :}
+               ;
+
+// Acceso a array: identificador seguido de expresión entre corchetes
+array_access ::= ID:id LBRACKET expr:e RBRACKET
+                 {: RESULT = new ArrayAccessNode(id, e, idleft); :}
+                 ;
+
+// Bucle while: palabra clave WHILE, condición entre paréntesis y cuerpo entre llaves
+while_loop ::= WHILE:WHILE LPAREN cond:c RPAREN LBRACE stmt_list:sl RBRACE
+               {: RESULT = new WhileNode(c, sl, WHILEleft); :}
+               // Error en condición: crea condición dummy
+               | WHILE:WHILE LPAREN error RPAREN LBRACE stmt_list:sl RBRACE
+               {: 
+                  CondNode dummyCond = new CondNode(
+                      new LiteralNode(0, WHILEleft),
+                      "<",
+                      new LiteralNode(1, WHILEleft),
+                      WHILEleft
+                  );
+                  RESULT = new WhileNode(dummyCond, sl, WHILEleft); :}
+               ;
+
+// Condición: comparación entre dos expresiones o condiciones anidadas
+/*cond ::= expr:e1 relop:op expr:e2
+         {: RESULT = new CondNode(e1, op, e2, e1left); :}
+       | cond:c relop:op expr:e
+         {: RESULT = new CondNode(c, op, e, cleft); :}
+       ;
+       */
+
+cond ::= cond:c1 AND cond:c2 //AND
+          {: RESULT = new BinaryExprNode(c1, "&&", c2, c1left); :}
+       | cond:c1 OR cond:c2 //OR
+          {: RESULT = new BinaryExprNode(c1, "||", c2, c1left); :}
+       | expr:e1 relop:op expr:e2
+          {: RESULT = new CondNode(e1, op, e2, e1left); :}
+       | cond:c relop:op expr:e
+          {: RESULT = new CondNode(c, op, e, cleft); :}
+       ;       
+
+// Operadores relacionales: <, >, ==, !=
+relop ::= LT
+          {: RESULT = "<"; :}
+        | GT
+          {: RESULT = ">"; :}
+        | EQ
+          {: RESULT = "=="; :}
+        | NEQ
+          {: RESULT = "!="; :}
+        ;
+
+// Expresión: operaciones aritméticas o término
+expr ::= expr:e1 PLUS expr:e2
+         {: RESULT = new BinaryExprNode(e1, "+", e2, e1left); :}
+       | expr:e1 MINUS expr:e2
+         {: RESULT = new BinaryExprNode(e1, "-", e2, e1left); :}
+       | expr:e1 MULT expr:e2
+         {: RESULT = new BinaryExprNode(e1, "*", e2, e1left); :}
+       | expr:e1 DIV expr:e2
+         {: RESULT = new BinaryExprNode(e1, "/", e2, e1left); :}
+       | term:t
+         {: RESULT = t; :}
+       ;
+
+// Término: literales, variables, acceso a array, llamada a función, entrada o expresión entre paréntesis
+term ::= NUM:n
+         {: RESULT = new LiteralNode(n, nleft); :}
+       | FNUM:f
+         {: RESULT = new LiteralNode(f, fleft); :}
+       | BVAL:b
+         {: RESULT = new LiteralNode(b, bleft); :}
+       | CHARLIT:c
+         {: RESULT = new CharLiteralNode(c, cleft); :}
+       | ID:id
+         {: RESULT = new VarRefNode(id, idleft); :}
+       | array_access:aa
+         {: RESULT = aa; :}
+       | func_call:fc
+         {: RESULT = fc; :}
+       | INPUT:INPUT LPAREN RPAREN
+         {: RESULT = new InputNode(INPUTleft); :}
+       | LPAREN expr:e RPAREN
+         {: RESULT = e; :}
+       ;
+
+// Sentencia if: condicional con o sin else, condición entre paréntesis y bloques entre llaves
+if_stmt ::= IF:IF LPAREN cond:c RPAREN LBRACE stmt_list:sl RBRACE
+            {: RESULT = new IfNode(c, sl, IFleft); :}
+          // If con else: bloque else adicional
+          | IF:IF LPAREN cond:c RPAREN LBRACE stmt_list:thensl RBRACE 
+            ELSE LBRACE stmt_list:elsesl RBRACE
+            {: RESULT = new IfNode(c, thensl, elsesl, IFleft); :}
+          // Error en condición: crea condición dummy
+          | IF:IF LPAREN error RPAREN LBRACE stmt_list:sl RBRACE
+            {: 
+               CondNode dummyCond = new CondNode(
+                   new LiteralNode(0, IFleft),
+                   "==",
+                   new LiteralNode(0, IFleft),
+                   IFleft
+               );
+               RESULT = new IfNode(dummyCond, sl, IFleft); :}
+          ;
+
+// Bucle for: inicialización, condición, incremento y cuerpo entre llaves
+for_loop ::= FOR:FOR LPAREN assign:init cond:c SEMI assign:inc RPAREN LBRACE stmt_list:sl RBRACE 
+             {: RESULT = new ForNode(init, c, inc, sl, FORleft); :}
+           // Bucle for con declaración como inicialización
+           | FOR:FOR LPAREN decl:init cond:c SEMI assign:inc RPAREN LBRACE stmt_list:sl RBRACE 
+             {: RESULT = new ForNode(init, c, inc, sl, FORleft); :}
+           // Error en cabecera: crea bucle dummy
+           | FOR:FOR LPAREN error RPAREN LBRACE stmt_list:sl RBRACE
+             {: 
+                DeclNode dummyInit = new DeclNode(Type.INT, "_error", null, FORleft);
+                CondNode dummyCond = new CondNode(
+                    new LiteralNode(0, FORleft),
+                    "<",
+                    new LiteralNode(1, FORleft),
+                    FORleft
+                );
+                AssignNode dummyInc = new AssignNode("_error", new LiteralNode(0, FORleft), FORleft);
+                RESULT = new ForNode(dummyInit, dummyCond, dummyInc, sl, FORleft); :}
+           ;
+
+// Sentencia return: devuelve un valor desde una función, RETURN seguido de expresión y punto y coma
+return_stmt ::= RETURN:RETURN expr:e SEMI
+                {: RESULT = new ReturnNode(e, RETURNleft); :}
+              | RETURN:RETURN SEMI
+                {: RESULT = new ReturnNode(RETURNleft); :}
+              ;
+
+// Llamada a función: identificador seguido de argumentos entre paréntesis
+func_call ::= ID:id LPAREN arg_list:al RPAREN
+              {: RESULT = new FuncCallNode(id, al, idleft); :}
+            ;
+
+// Lista de argumentos para llamadas a función: cero o más expresiones separadas por coma
+arg_list ::= /* vacío */
+             {: RESULT = new ArrayList<ExprNode>(); :}
+           | arg_list_ne:al
+             {: RESULT = al; :}
+           ;
+
+// Lista de argumentos no vacía
+arg_list_ne ::= expr:e
+                {: List<ExprNode> list = new ArrayList<>();
+                   list.add(e);
+                   RESULT = list; :}
+              | arg_list_ne:al COMMA expr:e
+                {: al.add(e);
+                   RESULT = al; :}
+              ;
+
+// Sentencia de salida: OUTPUT seguido de expresión entre paréntesis y punto y coma
+output_stmt ::= OUTPUT:OUTPUT LPAREN expr:e RPAREN SEMI
+                {: RESULT = new OutputNode(e, OUTPUTleft); :}
+              ;

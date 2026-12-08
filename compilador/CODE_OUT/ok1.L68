@@ -1,0 +1,71 @@
+00001000 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 11/02/2026 12:02:16
+
+00001000                             1      ORG    $1000
+00001000                             2  START:
+00001000                             3  * Traducción de TAC a M68K
+00001000                             4  
+00001000  303C 0005                  5      MOVE.W #5,D0
+00001004  33C0 00001090              6      MOVE.W D0,a
+0000100A  3202                       7      MOVE.W D2,D1
+0000100C  33C1 00001092              8      MOVE.W D1,b
+00001012  3604                       9      MOVE.W D4,D3
+00001014  33C3 00001094             10      MOVE.W D3,c
+0000101A  3A3C 0078                 11      MOVE.W #120,D5
+0000101E  33C5 00001098             12      MOVE.W D5,d
+00001024  3C3C 000A                 13      MOVE.W #10,D6
+00001028  33C6 00001096             14      MOVE.W D6,LIMITE
+0000102E  3E3C 005A                 15      MOVE.W #90,D7
+00001032  33C7 0000109A             16      MOVE.W D7,CH
+00001038  3039 00001090             17      MOVE.W a,D0
+0000103E  3200                      18      MOVE.W D0,D1
+00001040  103C 0003                 19      MOVE.B #3,D0
+00001044  4E4F                      20      TRAP   #15
+00001046  3239 00001092             21      MOVE.W b,D1
+0000104C  3201                      22      MOVE.W D1,D1
+0000104E  103C 0003                 23      MOVE.B #3,D0
+00001052  4E4F                      24      TRAP   #15
+00001054  3439 00001094             25      MOVE.W c,D2
+0000105A  3202                      26      MOVE.W D2,D1
+0000105C  103C 0003                 27      MOVE.B #3,D0
+00001060  4E4F                      28      TRAP   #15
+00001062  3639 00001098             29      MOVE.W d,D3
+00001068  3203                      30      MOVE.W D3,D1
+0000106A  103C 0003                 31      MOVE.B #3,D0
+0000106E  4E4F                      32      TRAP   #15
+00001070  3839 00001096             33      MOVE.W LIMITE,D4
+00001076  3204                      34      MOVE.W D4,D1
+00001078  103C 0003                 35      MOVE.B #3,D0
+0000107C  4E4F                      36      TRAP   #15
+0000107E  3A39 0000109A             37      MOVE.W CH,D5
+00001084  3205                      38      MOVE.W D5,D1
+00001086  103C 0003                 39      MOVE.B #3,D0
+0000108A  4E4F                      40      TRAP   #15
+0000108C                            41  
+0000108C  FFFF FFFF                 42      SIMHALT
+00001090                            43  
+00001090                            44  * Variables y Constantes
+00001090= 0000                      45  a    DC.W    0    ; variable
+00001092= 0000                      46  b    DC.W    0    ; variable
+00001094= 0000                      47  c    DC.W    0    ; variable
+00001096= 0000                      48  LIMITE    DC.W    0    ; variable
+00001098= 0000                      49  d    DC.W    0    ; variable
+0000109A= 0000                      50  CH    DC.W    0    ; variable
+0000109C                            51  
+0000109C                            52      END    START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+A                   1090
+B                   1092
+C                   1094
+CH                  109A
+D                   1098
+LIMITE              1096
+START               1000

@@ -1,0 +1,7 @@
+main {
+int sumon1 = INPUT();
+	int sumon2 = INPUT();
+	int sumon3 = sumon1+sumon2;
+	OUTPUT(sumon3);
+	OUTPUT('a');
+}

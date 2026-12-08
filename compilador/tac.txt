@@ -1,0 +1,58 @@
+t0 = INPUT
+result = t0
+t1 = result
+OUTPUT t1
+t2 = INPUT
+sumon1 = t2
+t3 = INPUT
+sumon2 = t3
+t4 = sumon1
+t5 = sumon2
+t6 = t4 + t5
+sumon3 = t6
+t7 = sumon3
+OUTPUT t7
+t8 = sumon1
+t9 = sumon2
+t10 = t8 - t9
+sumon4 = t10
+t11 = sumon4
+OUTPUT t11
+t12 = sumon1
+t13 = sumon2
+t14 = t12 / t13
+sumon5 = t14
+t15 = sumon5
+OUTPUT t15
+t16 = sumon1
+t17 = sumon2
+t18 = t16 * t17
+sumon6 = t18
+t19 = sumon6
+OUTPUT t19
+t20 = sumon6
+t21 = sumon3
+t22 = t20 > t21
+t23 = sumon1
+t24 = 10
+t25 = t23 == t24
+t26 = t22 && t25
+ifFalse t26 goto L0
+t27 = 777
+OUTPUT t27
+L0:
+t28 = 10
+i = t28
+L2:
+t29 = i
+t30 = 0
+t31 = t29 > t30
+ifFalse t31 goto L3
+t32 = i
+OUTPUT t32
+t33 = i
+t34 = 1
+t35 = t33 - t34
+i = t35
+goto L2
+L3:

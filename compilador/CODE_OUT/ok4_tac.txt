@@ -1,0 +1,24 @@
+t0 = 85
+nota = t0
+t1 = nota
+t2 = 90
+t3 = t1 > t2
+ifFalse t3 goto L0
+t4 = 65
+calificacion = t4
+goto L1
+L0:
+t5 = nota
+t6 = 80
+t7 = t5 > t6
+ifFalse t7 goto L2
+t8 = 66
+calificacion = t8
+goto L3
+L2:
+t9 = 67
+calificacion = t9
+L3:
+L1:
+t10 = calificacion
+OUTPUT t10

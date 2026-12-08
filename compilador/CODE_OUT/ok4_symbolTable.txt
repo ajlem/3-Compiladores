@@ -1,0 +1,4 @@
+Todos los ￃﾡmbitos:
+ￃﾁmbito: 1
+  calificacion : VarSymbol{calificacion, CHAR, scope=1}
+  nota : VarSymbol{nota, INT, scope=1}

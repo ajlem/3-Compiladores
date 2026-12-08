@@ -1,0 +1,176 @@
+00001000 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 11/02/2026 11:57:27
+
+00001000                             1      ORG    $1000
+00001000                             2  START:
+00001000                             3  * Traducción de TAC a M68K
+00001000                             4  
+00001000                             5  * Array arr asignado
+00001000  303C 0000                  6      MOVE.W #0,D0
+00001004  33C0 0000117A              7      MOVE.W D0,i
+0000100A  323C 0000                  8      MOVE.W #0,D1
+0000100E  33C1 0000117A              9      MOVE.W D1,i
+00001014                            10  L0:
+00001014  3439 0000117A             11      MOVE.W i,D2
+0000101A  363C 0005                 12      MOVE.W #5,D3
+0000101E  B443                      13      CMP.W  D3,D2
+00001020  6D00 000A                 14      BLT    TRUE0
+00001024  383C 0000                 15      MOVE.W #0,D4
+00001028  6000 0006                 16      BRA    END1
+0000102C                            17  TRUE0:
+0000102C  383C 0001                 18      MOVE.W #1,D4
+00001030                            19  END1:
+00001030  4A44                      20      TST.W  D4
+00001032  6700 0038                 21      BEQ    L1
+00001036  3A39 0000117A             22      MOVE.W i,D5
+0000103C  3C3C 0002                 23      MOVE.W #2,D6
+00001040  3E05                      24      MOVE.W D5,D7
+00001042  CFC6                      25      MULS.W D6,D7
+00001044  3039 0000117A             26      MOVE.W i,D0
+0000104A  45F9 0000117E             27      LEA    arr,A2
+00001050  E348                      28      LSL.W  #1,D0
+00001052  D4C0                      29      ADD.W  D0,A2
+00001054  340A                      30      MOVE.W A2,D2
+00001056  3639 0000117A             31      MOVE.W i,D3
+0000105C  383C 0001                 32      MOVE.W #1,D4
+00001060  3A03                      33      MOVE.W D3,D5
+00001062  DA44                      34      ADD.W  D4,D5
+00001064  33C5 0000117A             35      MOVE.W D5,i
+0000106A  60A8                      36      BRA    L0
+0000106C                            37  L1:
+0000106C  3C3C 0000                 38      MOVE.W #0,D6
+00001070  33C6 0000117A             39      MOVE.W D6,i
+00001076                            40  L2:
+00001076  3E39 0000117A             41      MOVE.W i,D7
+0000107C  303C 0005                 42      MOVE.W #5,D0
+00001080  BE40                      43      CMP.W  D0,D7
+00001082  6D00 000A                 44      BLT    TRUE2
+00001086  323C 0000                 45      MOVE.W #0,D1
+0000108A  6000 0006                 46      BRA    END3
+0000108E                            47  TRUE2:
+0000108E  323C 0001                 48      MOVE.W #1,D1
+00001092                            49  END3:
+00001092  4A41                      50      TST.W  D1
+00001094  6700 0032                 51      BEQ    L3
+00001098  3439 0000117A             52      MOVE.W i,D2
+0000109E  4BF9 0000117E             53      LEA    arr,A5
+000010A4  E34A                      54      LSL.W  #1,D2
+000010A6  DAC2                      55      ADD.W  D2,A5
+000010A8  3815                      56      MOVE.W (A5),D4
+000010AA  3204                      57      MOVE.W D4,D1
+000010AC  103C 0003                 58      MOVE.B #3,D0
+000010B0  4E4F                      59      TRAP   #15
+000010B2  3A39 0000117A             60      MOVE.W i,D5
+000010B8  3C3C 0001                 61      MOVE.W #1,D6
+000010BC  3E05                      62      MOVE.W D5,D7
+000010BE  DE46                      63      ADD.W  D6,D7
+000010C0  33C7 0000117A             64      MOVE.W D7,i
+000010C6  60AE                      65      BRA    L2
+000010C8                            66  L3:
+000010C8  3001                      67      MOVE.W D1,D0
+000010CA  33C0 00001178             68      MOVE.W D0,loopInfinito
+000010D0                            69  L4:
+000010D0  3439 00001178             70      MOVE.W loopInfinito,D2
+000010D6  3601                      71      MOVE.W D1,D3
+000010D8  B443                      72      CMP.W  D3,D2
+000010DA  6700 000A                 73      BEQ    TRUE4
+000010DE  383C 0000                 74      MOVE.W #0,D4
+000010E2  6000 0006                 75      BRA    END5
+000010E6                            76  TRUE4:
+000010E6  383C 0001                 77      MOVE.W #1,D4
+000010EA                            78  END5:
+000010EA  4A44                      79      TST.W  D4
+000010EC  6700 000E                 80      BEQ    L5
+000010F0  3A3C 0001                 81      MOVE.W #1,D5
+000010F4  33C5 0000117C             82      MOVE.W D5,hola
+000010FA  60D4                      83      BRA    L4
+000010FC                            84  L5:
+000010FC                            85  L6:
+000010FC  3C01                      86      MOVE.W D1,D6
+000010FE  3E01                      87      MOVE.W D1,D7
+00001100  BC47                      88      CMP.W  D7,D6
+00001102  6700 000A                 89      BEQ    TRUE6
+00001106  303C 0000                 90      MOVE.W #0,D0
+0000110A  6000 0006                 91      BRA    END7
+0000110E                            92  TRUE6:
+0000110E  303C 0001                 93      MOVE.W #1,D0
+00001112                            94  END7:
+00001112  4A40                      95      TST.W  D0
+00001114  6700 000E                 96      BEQ    L7
+00001118  323C 0002                 97      MOVE.W #2,D1
+0000111C  33C1 0000117C             98      MOVE.W D1,hola
+00001122  60D8                      99      BRA    L6
+00001124                           100  L7:
+00001124                           101  L8:
+00001124  3439 0000117A            102      MOVE.W i,D2
+0000112A  363C 0001                103      MOVE.W #1,D3
+0000112E  383C 0003                104      MOVE.W #3,D4
+00001132  3A3C 0004                105      MOVE.W #4,D5
+00001136  3C04                     106      MOVE.W D4,D6
+00001138  CDC5                     107      MULS.W D5,D6
+0000113A  3E03                     108      MOVE.W D3,D7
+0000113C  DE46                     109      ADD.W  D6,D7
+0000113E  303C 0005                110      MOVE.W #5,D0
+00001142  323C 0005                111      MOVE.W #5,D1
+00001146  3400                     112      MOVE.W D0,D2
+00001148  48C2                     113      EXT.L  D2
+0000114A  85C1                     114      DIVS.W D1,D2
+0000114C  3607                     115      MOVE.W D7,D3
+0000114E  9642                     116      SUB.W  D2,D3
+00001150  B443                     117      CMP.W  D3,D2
+00001152  6D00 000A                118      BLT    TRUE8
+00001156  383C 0000                119      MOVE.W #0,D4
+0000115A  6000 0006                120      BRA    END9
+0000115E                           121  TRUE8:
+0000115E  383C 0001                122      MOVE.W #1,D4
+00001162                           123  END9:
+00001162  4A44                     124      TST.W  D4
+00001164  6700 000E                125      BEQ    L9
+00001168  3A3C 0021                126      MOVE.W #33,D5
+0000116C  33C5 0000117C            127      MOVE.W D5,hola
+00001172  60B0                     128      BRA    L8
+00001174                           129  L9:
+00001174                           130  
+00001174  FFFF FFFF                131      SIMHALT
+00001178                           132  
+00001178                           133  * Variables y Constantes
+00001178= 0000                     134  loopInfinito    DC.W    0    ; variable
+0000117A= 0000                     135  i    DC.W    0    ; variable
+0000117C= 0000                     136  hola    DC.W    0    ; variable
+0000117E                           137  arr    DS.W    100  ; array (100 palabras)
+00001246                           138  
+00001246                           139      END    START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+ARR                 117E
+END1                1030
+END3                1092
+END5                10EA
+END7                1112
+END9                1162
+HOLA                117C
+I                   117A
+L0                  1014
+L1                  106C
+L2                  1076
+L3                  10C8
+L4                  10D0
+L5                  10FC
+L6                  10FC
+L7                  1124
+L8                  1124
+L9                  1174
+LOOPINFINITO        1178
+START               1000
+TRUE0               102C
+TRUE2               108E
+TRUE4               10E6
+TRUE6               110E
+TRUE8               115E

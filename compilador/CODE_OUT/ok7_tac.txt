@@ -1,0 +1,12 @@
+t0 = INPUT
+sumon1 = t0
+t1 = INPUT
+sumon2 = t1
+t2 = sumon1
+t3 = sumon2
+t4 = t2 + t3
+sumon3 = t4
+t5 = sumon3
+OUTPUT t5
+t6 = 97
+OUTPUT t6

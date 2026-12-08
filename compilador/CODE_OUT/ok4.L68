@@ -1,0 +1,75 @@
+00001000 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 11/02/2026 11:56:00
+
+00001000                             1      ORG    $1000
+00001000                             2  START:
+00001000                             3  * Traducción de TAC a M68K
+00001000                             4  
+00001000  303C 0055                  5      MOVE.W #85,D0
+00001004  33C0 00001088              6      MOVE.W D0,nota
+0000100A  3239 00001088              7      MOVE.W nota,D1
+00001010  343C 005A                  8      MOVE.W #90,D2
+00001014  B242                       9      CMP.W  D2,D1
+00001016  6E00 000A                 10      BGT    TRUE0
+0000101A  363C 0000                 11      MOVE.W #0,D3
+0000101E  6000 0006                 12      BRA    END1
+00001022                            13  TRUE0:
+00001022  363C 0001                 14      MOVE.W #1,D3
+00001026                            15  END1:
+00001026  4A43                      16      TST.W  D3
+00001028  6700 0010                 17      BEQ    L0
+0000102C  383C 0041                 18      MOVE.W #65,D4
+00001030  33C4 00001086             19      MOVE.W D4,calificacion
+00001036  6000 003C                 20      BRA    L1
+0000103A                            21  L0:
+0000103A  3A39 00001088             22      MOVE.W nota,D5
+00001040  3C3C 0050                 23      MOVE.W #80,D6
+00001044  BA46                      24      CMP.W  D6,D5
+00001046  6E00 000A                 25      BGT    TRUE2
+0000104A  3E3C 0000                 26      MOVE.W #0,D7
+0000104E  6000 0006                 27      BRA    END3
+00001052                            28  TRUE2:
+00001052  3E3C 0001                 29      MOVE.W #1,D7
+00001056                            30  END3:
+00001056  4A47                      31      TST.W  D7
+00001058  6700 0010                 32      BEQ    L2
+0000105C  303C 0042                 33      MOVE.W #66,D0
+00001060  33C0 00001086             34      MOVE.W D0,calificacion
+00001066  6000 000C                 35      BRA    L3
+0000106A                            36  L2:
+0000106A  323C 0043                 37      MOVE.W #67,D1
+0000106E  33C1 00001086             38      MOVE.W D1,calificacion
+00001074                            39  L3:
+00001074                            40  L1:
+00001074  3439 00001086             41      MOVE.W calificacion,D2
+0000107A  3202                      42      MOVE.W D2,D1
+0000107C  103C 0003                 43      MOVE.B #3,D0
+00001080  4E4F                      44      TRAP   #15
+00001082                            45  
+00001082  FFFF FFFF                 46      SIMHALT
+00001086                            47  
+00001086                            48  * Variables y Constantes
+00001086= 0000                      49  calificacion    DC.W    0    ; variable
+00001088= 0000                      50  nota    DC.W    0    ; variable
+0000108A                            51  
+0000108A                            52      END    START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+CALIFICACION        1086
+END1                1026
+END3                1056
+L0                  103A
+L1                  1074
+L2                  106A
+L3                  1074
+NOTA                1088
+START               1000
+TRUE0               1022
+TRUE2               1052

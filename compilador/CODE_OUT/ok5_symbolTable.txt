@@ -1,0 +1,5 @@
+Todos los ￃﾡmbitos:
+ￃﾁmbito: 1
+  resultado : VarSymbol{resultado, INT, scope=1}
+  cuadrado : FuncSymbol{cuadrado, returns INT, params=[INT]}
+  n : VarSymbol{n, INT, scope=1}

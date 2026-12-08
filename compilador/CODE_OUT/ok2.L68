@@ -1,0 +1,68 @@
+00001034 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 11/02/2026 12:01:12
+
+00001000                             1      ORG    $1000
+00001000                             2  FUNC_sumar:
+00001000  4E56 0000                  3      LINK    A6,#0
+00001004  302E 0008                  4      MOVE.W  8(A6),D0 ; param b
+00001008  322E 000A                  5      MOVE.W  10(A6),D1 ; param a
+0000100C  3001                       6      MOVE.W D1,D0
+0000100E  3403                       7      MOVE.W D3,D2
+00001010  3800                       8      MOVE.W D0,D4
+00001012  D842                       9      ADD.W  D2,D4
+00001014  3A04                      10      MOVE.W D4,D5
+00001016  3C05                      11      MOVE.W D5,D6
+00001018  3006                      12      MOVE.W D6,D0
+0000101A  4E5E                      13      UNLK    A6
+0000101C  4E75                      14      RTS
+0000101E                            15  FUNC_laNadaAbsoluta:
+0000101E  4E56 0000                 16      LINK    A6,#0
+00001022  302E 0008                 17      MOVE.W  8(A6),D0 ; param b
+00001026  322E 000A                 18      MOVE.W  10(A6),D1 ; param a
+0000102A  3E3C 007A                 19      MOVE.W #122,D7
+0000102E  3007                      20      MOVE.W D7,D0
+00001030  4E5E                      21      UNLK    A6
+00001032  4E75                      22      RTS
+00001034                            23  START:
+00001034                            24  * Traducción de TAC a M68K
+00001034                            25  
+00001034  323C 0016                 26      MOVE.W #22,D1
+00001038  33C1 0000107A             27      MOVE.W D1,x
+0000103E  343C 0021                 28      MOVE.W #33,D2
+00001042  33C2 0000107C             29      MOVE.W D2,y
+00001048  3639 0000107A             30      MOVE.W x,D3
+0000104E  3839 0000107C             31      MOVE.W y,D4
+00001054  3F03                      32      MOVE.W D3,-(SP)
+00001056  3F04                      33      MOVE.W D4,-(SP)
+00001058  4EB8 1000                 34      JSR    FUNC_sumar
+0000105C  588F                      35      ADDQ.L #4,SP
+0000105E  3A00                      36      MOVE.W D0,D5
+00001060  33C5 00001078             37      MOVE.W D5,suma
+00001066  3C39 00001078             38      MOVE.W suma,D6
+0000106C  3206                      39      MOVE.W D6,D1
+0000106E  103C 0003                 40      MOVE.B #3,D0
+00001072  4E4F                      41      TRAP   #15
+00001074                            42  
+00001074  FFFF FFFF                 43      SIMHALT
+00001078                            44  
+00001078                            45  * Variables y Constantes
+00001078= 0000                      46  suma    DC.W    0    ; variable
+0000107A= 0000                      47  x    DC.W    0    ; variable
+0000107C= 0000                      48  y    DC.W    0    ; variable
+0000107E                            49  
+0000107E                            50      END    START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+FUNC_LANADAABSOLUTA  101E
+FUNC_SUMAR          1000
+START               1034
+SUMA                1078
+X                   107A
+Y                   107C

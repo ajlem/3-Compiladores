@@ -1,0 +1,23 @@
+main {
+    int arr = new int[5];
+    int i = 0;
+    for (i = 0; i < 5; i = i + 1;) {
+        arr[i] = i * 2;
+    }
+    for (i = 0; i < 5; i = i + 1;) {
+        OUTPUT(arr[i]);
+    }
+	
+	boolbasur loopInfinito = true;
+	while(loopInfinito==true){ //Hay que usar un relacional sí o sí, cosas tipo (loopInfinito) a secas no son implícitamente un valor booleano.
+		int hola = 1;
+	}
+	
+	while(true==true){ //true a secas tampoco vale
+		int hola = 2;
+	}
+	
+	while(i<1+3*4-(5/5)){
+		int hola = 33;
+	}
+}

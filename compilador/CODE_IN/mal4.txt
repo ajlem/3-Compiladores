@@ -1,0 +1,19 @@
+main {
+	/*
+	MUCHOS ERRORES
+	*/
+    int a = 5;
+	charmander ch = 'z';
+    boolbasur noSoyUnCharmander = true;
+	bool niUnInt = false;
+    noSoyUnCharmander = ch; 
+	niUnInt = a;
+    OUTPUT(a);
+	
+	int b = sumar(a,1);
+	// Las funciones se deben declarar antes de usarlas!
+	pikachu int sumar(int a, int b) {
+		int res = a + b;
+		return res;
+	}
+}

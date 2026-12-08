@@ -1,0 +1,6 @@
+Todos los ￃﾡmbitos:
+ￃﾁmbito: 1
+  res : VarSymbol{res, INT, scope=1}
+  i1 : VarSymbol{i1, INT, scope=1}
+  i2 : VarSymbol{i2, INT, scope=1}
+  myFunc : FuncSymbol{myFunc, returns INT, params=[INT, INT]}

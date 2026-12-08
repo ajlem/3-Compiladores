@@ -1,0 +1,14 @@
+main {
+    int a = 5;
+    float b = 3.14;
+    bool c = true;
+    char d = 'x';
+    const int LIMITE = 10;
+    const char CH = 'Z';
+    OUTPUT(a);
+    OUTPUT(b);
+    OUTPUT(c);
+    OUTPUT(d);
+    OUTPUT(LIMITE);
+    OUTPUT(CH);
+}

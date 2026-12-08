@@ -1,0 +1,8 @@
+Todos los ￃﾡmbitos:
+ￃﾁmbito: 1
+  a : VarSymbol{a, INT, scope=1}
+  b : VarSymbol{b, FLOAT, scope=1}
+  c : VarSymbol{c, BOOL, scope=1}
+  LIMITE : ConstSymbol{LIMITE, INT, value=10, scope=1}
+  d : VarSymbol{d, CHAR, scope=1}
+  CH : ConstSymbol{CH, CHAR, value=Z, scope=1}

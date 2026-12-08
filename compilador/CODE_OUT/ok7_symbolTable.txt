@@ -1,0 +1,5 @@
+Todos los ￃﾡmbitos:
+ￃﾁmbito: 1
+  sumon1 : VarSymbol{sumon1, INT, scope=1}
+  sumon3 : VarSymbol{sumon3, INT, scope=1}
+  sumon2 : VarSymbol{sumon2, INT, scope=1}

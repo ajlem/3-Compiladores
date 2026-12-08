@@ -1,0 +1,8 @@
+main {
+	pikachu int cuadrado(int x) {
+		return x * x;
+	}
+    int n = INPUT();
+    int resultado = cuadrado(n);
+    OUTPUT(resultado);
+}

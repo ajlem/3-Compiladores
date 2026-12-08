@@ -1,0 +1,30 @@
+main{
+int result = INPUT(); 
+    OUTPUT(result);
+
+int sumon1 = INPUT();
+	int sumon2 = INPUT();
+
+	int sumon3 = sumon1+sumon2;
+	OUTPUT(sumon3);
+
+	int sumon4 = sumon1-sumon2;
+	OUTPUT(sumon4);
+
+	int sumon5 = sumon1/sumon2;
+	OUTPUT(sumon5);
+
+	int sumon6 = sumon1*sumon2;
+	OUTPUT(sumon6);
+
+if (sumon6 > sumon3 && sumon1==10){
+	OUTPUT(777);
+}
+
+
+int i=10;
+while (i>0){
+	OUTPUT(i);
+	i=i-1;
+}
+}

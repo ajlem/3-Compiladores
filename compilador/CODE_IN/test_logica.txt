@@ -1,0 +1,9 @@
+main{
+boolbasur loopInfinito=false;
+boolbasur loopInfinito2=true;
+
+	while(loopInfinito==true && loopInfinito2==false){ 
+		int hola = 1;
+	}
+	
+}

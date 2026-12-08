@@ -1,0 +1,14 @@
+main{
+pika int myFunc(int a, int b){
+	int sumatorio=a+b;
+	OUTPUT(1111);
+	OUTPUT(sumatorio);
+	OUTPUT(1111);
+	return sumatorio;
+}
+
+int i1= INPUT();
+int i2= INPUT();
+int res=myFunc(i1,i2);
+OUTPUT(res);
+}

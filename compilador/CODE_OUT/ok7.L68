@@ -1,0 +1,50 @@
+00001000 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 11/02/2026 12:59:01
+
+00001000                             1      ORG    $1000
+00001000                             2  START:
+00001000                             3  * Traducción de TAC a M68K
+00001000                             4  
+00001000  103C 0004                  5      MOVE.B #4,D0
+00001004  4E4F                       6      TRAP   #15
+00001006  3001                       7      MOVE.W D1,D0
+00001008  33C0 00001050              8      MOVE.W D0,sumon1
+0000100E  103C 0004                  9      MOVE.B #4,D0
+00001012  4E4F                      10      TRAP   #15
+00001014  3201                      11      MOVE.W D1,D1
+00001016  33C1 00001054             12      MOVE.W D1,sumon2
+0000101C  3439 00001050             13      MOVE.W sumon1,D2
+00001022  3639 00001054             14      MOVE.W sumon2,D3
+00001028  3802                      15      MOVE.W D2,D4
+0000102A  D843                      16      ADD.W  D3,D4
+0000102C  33C4 00001052             17      MOVE.W D4,sumon3
+00001032  3A39 00001052             18      MOVE.W sumon3,D5
+00001038  3205                      19      MOVE.W D5,D1
+0000103A  103C 0003                 20      MOVE.B #3,D0
+0000103E  4E4F                      21      TRAP   #15
+00001040  3C3C 0061                 22      MOVE.W #97,D6
+00001044  3206                      23      MOVE.W D6,D1
+00001046  103C 0003                 24      MOVE.B #3,D0
+0000104A  4E4F                      25      TRAP   #15
+0000104C                            26  
+0000104C  FFFF FFFF                 27      SIMHALT
+00001050                            28  
+00001050                            29  * Variables y Constantes
+00001050= 0000                      30  sumon1    DC.W    0    ; variable
+00001052= 0000                      31  sumon3    DC.W    0    ; variable
+00001054= 0000                      32  sumon2    DC.W    0    ; variable
+00001056                            33  
+00001056                            34      END    START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+START               1000
+SUMON1              1050
+SUMON2              1054
+SUMON3              1052

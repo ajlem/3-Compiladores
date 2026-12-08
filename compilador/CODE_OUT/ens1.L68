@@ -1,0 +1,75 @@
+00001040 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 11/02/2026 12:57:07
+
+00001000                             1      ORG    $1000
+00001000                             2  FUNC_myFunc:
+00001000  4E56 0000                  3      LINK    A6,#0
+00001004  302E 0008                  4      MOVE.W  8(A6),D0 ; param b
+00001008  322E 000A                  5      MOVE.W  10(A6),D1 ; param a
+0000100C  3001                       6      MOVE.W D1,D0
+0000100E  3403                       7      MOVE.W D3,D2
+00001010  3800                       8      MOVE.W D0,D4
+00001012  D842                       9      ADD.W  D2,D4
+00001014  3A04                      10      MOVE.W D4,D5
+00001016  3C3C 0457                 11      MOVE.W #1111,D6
+0000101A  3206                      12      MOVE.W D6,D1
+0000101C  103C 0003                 13      MOVE.B #3,D0
+00001020  4E4F                      14      TRAP   #15
+00001022  3E05                      15      MOVE.W D5,D7
+00001024  3207                      16      MOVE.W D7,D1
+00001026  103C 0003                 17      MOVE.B #3,D0
+0000102A  4E4F                      18      TRAP   #15
+0000102C  303C 0457                 19      MOVE.W #1111,D0
+00001030  3200                      20      MOVE.W D0,D1
+00001032  103C 0003                 21      MOVE.B #3,D0
+00001036  4E4F                      22      TRAP   #15
+00001038  3205                      23      MOVE.W D5,D1
+0000103A  3001                      24      MOVE.W D1,D0
+0000103C  4E5E                      25      UNLK    A6
+0000103E  4E75                      26      RTS
+00001040                            27  START:
+00001040                            28  * Traducción de TAC a M68K
+00001040                            29  
+00001040  103C 0004                 30      MOVE.B #4,D0
+00001044  4E4F                      31      TRAP   #15
+00001046  3401                      32      MOVE.W D1,D2
+00001048  33C2 0000108E             33      MOVE.W D2,i1
+0000104E  103C 0004                 34      MOVE.B #4,D0
+00001052  4E4F                      35      TRAP   #15
+00001054  3601                      36      MOVE.W D1,D3
+00001056  33C3 00001090             37      MOVE.W D3,i2
+0000105C  3839 0000108E             38      MOVE.W i1,D4
+00001062  3A39 00001090             39      MOVE.W i2,D5
+00001068  3F04                      40      MOVE.W D4,-(SP)
+0000106A  3F05                      41      MOVE.W D5,-(SP)
+0000106C  4EB8 1000                 42      JSR    FUNC_myFunc
+00001070  588F                      43      ADDQ.L #4,SP
+00001072  3C00                      44      MOVE.W D0,D6
+00001074  33C6 0000108C             45      MOVE.W D6,res
+0000107A  3E39 0000108C             46      MOVE.W res,D7
+00001080  3207                      47      MOVE.W D7,D1
+00001082  103C 0003                 48      MOVE.B #3,D0
+00001086  4E4F                      49      TRAP   #15
+00001088                            50  
+00001088  FFFF FFFF                 51      SIMHALT
+0000108C                            52  
+0000108C                            53  * Variables y Constantes
+0000108C= 0000                      54  res    DC.W    0    ; variable
+0000108E= 0000                      55  i1    DC.W    0    ; variable
+00001090= 0000                      56  i2    DC.W    0    ; variable
+00001092                            57  
+00001092                            58      END    START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+FUNC_MYFUNC         1000
+I1                  108E
+I2                  1090
+RES                 108C
+START               1040

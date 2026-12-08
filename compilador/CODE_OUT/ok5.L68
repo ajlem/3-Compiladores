@@ -1,0 +1,52 @@
+00001016 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 11/02/2026 12:58:38
+
+00001000                             1      ORG    $1000
+00001000                             2  FUNC_cuadrado:
+00001000  4E56 0000                  3      LINK    A6,#0
+00001004  302E 0008                  4      MOVE.W  8(A6),D0 ; param x
+00001008  3001                       5      MOVE.W D1,D0
+0000100A  3401                       6      MOVE.W D1,D2
+0000100C  3600                       7      MOVE.W D0,D3
+0000100E  C7C2                       8      MULS.W D2,D3
+00001010  3003                       9      MOVE.W D3,D0
+00001012  4E5E                      10      UNLK    A6
+00001014  4E75                      11      RTS
+00001016                            12  START:
+00001016                            13  * Traducción de TAC a M68K
+00001016                            14  
+00001016  103C 0004                 15      MOVE.B #4,D0
+0000101A  4E4F                      16      TRAP   #15
+0000101C  3801                      17      MOVE.W D1,D4
+0000101E  33C4 0000104E             18      MOVE.W D4,n
+00001024  3A39 0000104E             19      MOVE.W n,D5
+0000102A  3F05                      20      MOVE.W D5,-(SP)
+0000102C  4EB8 1000                 21      JSR    FUNC_cuadrado
+00001030  548F                      22      ADDQ.L #2,SP
+00001032  3C00                      23      MOVE.W D0,D6
+00001034  33C6 0000104C             24      MOVE.W D6,resultado
+0000103A  3E39 0000104C             25      MOVE.W resultado,D7
+00001040  3207                      26      MOVE.W D7,D1
+00001042  103C 0003                 27      MOVE.B #3,D0
+00001046  4E4F                      28      TRAP   #15
+00001048                            29  
+00001048  FFFF FFFF                 30      SIMHALT
+0000104C                            31  
+0000104C                            32  * Variables y Constantes
+0000104C= 0000                      33  resultado    DC.W    0    ; variable
+0000104E= 0000                      34  n    DC.W    0    ; variable
+00001050                            35  
+00001050                            36      END    START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+FUNC_CUADRADO       1000
+N                   104E
+RESULTADO           104C
+START               1016

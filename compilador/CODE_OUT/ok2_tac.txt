@@ -1,0 +1,26 @@
+FUNC_sumar:
+  param_d b
+  param_d a
+t0 = a
+t1 = b
+t2 = t0 + t1
+res = t2
+t3 = res
+return t3
+END FUNC sumar
+t4 = 22
+x = t4
+t5 = 33
+y = t5
+t6 = x
+t7 = y
+param_e t6
+param_e t7
+t8 = call sumar, 2
+suma = t8
+t9 = suma
+OUTPUT t9
+FUNC_laNadaAbsoluta:
+t10 = 122
+sinProposito = t10
+END FUNC laNadaAbsoluta

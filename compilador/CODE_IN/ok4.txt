@@ -1,0 +1,14 @@
+main {
+    int nota = 85;
+    char calificacion;
+    if (nota > 90) {
+        calificacion = 'A';
+    } else {
+        if (nota > 80) {
+            calificacion = 'B';
+        } else {
+            calificacion = 'C';
+        }
+    }
+    OUTPUT(calificacion);
+}

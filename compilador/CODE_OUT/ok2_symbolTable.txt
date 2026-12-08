@@ -1,0 +1,7 @@
+Todos los ￃﾡmbitos:
+ￃﾁmbito: 1
+  suma : VarSymbol{suma, INT, scope=1}
+  laNadaAbsoluta : FuncSymbol{laNadaAbsoluta, returns VOID, params=[]}
+  sumar : FuncSymbol{sumar, returns INT, params=[INT, INT]}
+  x : VarSymbol{x, INT, scope=1}
+  y : VarSymbol{y, INT, scope=1}

@@ -1,0 +1,24 @@
+t0 = 5
+a = t0
+t1 = 3.14
+b = t1
+t2 = true
+c = t2
+t3 = 120
+d = t3
+t4 = 10
+LIMITE = t4
+t5 = 90
+CH = t5
+t6 = a
+OUTPUT t6
+t7 = b
+OUTPUT t7
+t8 = c
+OUTPUT t8
+t9 = d
+OUTPUT t9
+t10 = LIMITE
+OUTPUT t10
+t11 = CH
+OUTPUT t11

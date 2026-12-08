@@ -1,0 +1,15 @@
+FUNC_cuadrado:
+  param_d x
+t0 = x
+t1 = x
+t2 = t0 * t1
+return t2
+END FUNC cuadrado
+t3 = INPUT
+n = t3
+t4 = n
+param_e t4
+t5 = call cuadrado, 1
+resultado = t5
+t6 = resultado
+OUTPUT t6

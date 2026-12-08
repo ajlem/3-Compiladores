@@ -1,0 +1,5 @@
+Todos los ￃﾡmbitos:
+ￃﾁmbito: 1
+  arr : VarSymbol{arr, INT[], size=5, scope=1}
+  loopInfinito : VarSymbol{loopInfinito, BOOL, scope=1}
+  i : VarSymbol{i, INT, scope=1}

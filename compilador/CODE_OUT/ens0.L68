@@ -1,0 +1,163 @@
+00001000 Starting Address
+Assembler used: EASy68K Editor/Assembler v5.16.01
+Created On: 11/02/2026 12:55:38
+
+00001000                             1      ORG    $1000
+00001000                             2  START:
+00001000                             3  * Traducción de TAC a M68K
+00001000                             4  
+00001000  103C 0004                  5      MOVE.B #4,D0
+00001004  4E4F                       6      TRAP   #15
+00001006  3001                       7      MOVE.W D1,D0
+00001008  33C0 00001184              8      MOVE.W D0,result
+0000100E  3239 00001184              9      MOVE.W result,D1
+00001014  3201                      10      MOVE.W D1,D1
+00001016  103C 0003                 11      MOVE.B #3,D0
+0000101A  4E4F                      12      TRAP   #15
+0000101C  103C 0004                 13      MOVE.B #4,D0
+00001020  4E4F                      14      TRAP   #15
+00001022  3401                      15      MOVE.W D1,D2
+00001024  33C2 00001186             16      MOVE.W D2,sumon1
+0000102A  103C 0004                 17      MOVE.B #4,D0
+0000102E  4E4F                      18      TRAP   #15
+00001030  3601                      19      MOVE.W D1,D3
+00001032  33C3 0000118A             20      MOVE.W D3,sumon2
+00001038  3839 00001186             21      MOVE.W sumon1,D4
+0000103E  3A39 0000118A             22      MOVE.W sumon2,D5
+00001044  3C04                      23      MOVE.W D4,D6
+00001046  DC45                      24      ADD.W  D5,D6
+00001048  33C6 00001188             25      MOVE.W D6,sumon3
+0000104E  3E39 00001188             26      MOVE.W sumon3,D7
+00001054  3207                      27      MOVE.W D7,D1
+00001056  103C 0003                 28      MOVE.B #3,D0
+0000105A  4E4F                      29      TRAP   #15
+0000105C  3039 00001186             30      MOVE.W sumon1,D0
+00001062  3239 0000118A             31      MOVE.W sumon2,D1
+00001068  3400                      32      MOVE.W D0,D2
+0000106A  9441                      33      SUB.W  D1,D2
+0000106C  33C2 00001190             34      MOVE.W D2,sumon4
+00001072  3639 00001190             35      MOVE.W sumon4,D3
+00001078  3203                      36      MOVE.W D3,D1
+0000107A  103C 0003                 37      MOVE.B #3,D0
+0000107E  4E4F                      38      TRAP   #15
+00001080  3839 00001186             39      MOVE.W sumon1,D4
+00001086  3A39 0000118A             40      MOVE.W sumon2,D5
+0000108C  3C04                      41      MOVE.W D4,D6
+0000108E  48C6                      42      EXT.L  D6
+00001090  8DC5                      43      DIVS.W D5,D6
+00001092  33C6 0000118E             44      MOVE.W D6,sumon5
+00001098  3E39 0000118E             45      MOVE.W sumon5,D7
+0000109E  3207                      46      MOVE.W D7,D1
+000010A0  103C 0003                 47      MOVE.B #3,D0
+000010A4  4E4F                      48      TRAP   #15
+000010A6  3039 00001186             49      MOVE.W sumon1,D0
+000010AC  3239 0000118A             50      MOVE.W sumon2,D1
+000010B2  3400                      51      MOVE.W D0,D2
+000010B4  C5C1                      52      MULS.W D1,D2
+000010B6  33C2 00001192             53      MOVE.W D2,sumon6
+000010BC  3639 00001192             54      MOVE.W sumon6,D3
+000010C2  3203                      55      MOVE.W D3,D1
+000010C4  103C 0003                 56      MOVE.B #3,D0
+000010C8  4E4F                      57      TRAP   #15
+000010CA  3839 00001192             58      MOVE.W sumon6,D4
+000010D0  3A39 00001188             59      MOVE.W sumon3,D5
+000010D6  B845                      60      CMP.W  D5,D4
+000010D8  6E00 000A                 61      BGT    TRUE0
+000010DC  3C3C 0000                 62      MOVE.W #0,D6
+000010E0  6000 0006                 63      BRA    END1
+000010E4                            64  TRUE0:
+000010E4  3C3C 0001                 65      MOVE.W #1,D6
+000010E8                            66  END1:
+000010E8  3E39 00001186             67      MOVE.W sumon1,D7
+000010EE  303C 000A                 68      MOVE.W #10,D0
+000010F2  BE40                      69      CMP.W  D0,D7
+000010F4  6700 000A                 70      BEQ    TRUE2
+000010F8  323C 0000                 71      MOVE.W #0,D1
+000010FC  6000 0006                 72      BRA    END3
+00001100                            73  TRUE2:
+00001100  323C 0001                 74      MOVE.W #1,D1
+00001104                            75  END3:
+00001104  3406                      76      MOVE.W D6,D2
+00001106  4A46                      77      TST.W  D6
+00001108  6700 0010                 78      BEQ    AND_FALSE4
+0000110C  4A41                      79      TST.W  D1
+0000110E  6700 000A                 80      BEQ    AND_FALSE4
+00001112  343C 0001                 81      MOVE.W #1,D2
+00001116  6000 0006                 82      BRA    AND_END5
+0000111A                            83  AND_FALSE4:
+0000111A  343C 0000                 84      MOVE.W #0,D2
+0000111E                            85  AND_END5:
+0000111E  4A42                      86      TST.W  D2
+00001120  6700 000E                 87      BEQ    L0
+00001124  363C 0309                 88      MOVE.W #777,D3
+00001128  3203                      89      MOVE.W D3,D1
+0000112A  103C 0003                 90      MOVE.B #3,D0
+0000112E  4E4F                      91      TRAP   #15
+00001130                            92  L0:
+00001130  383C 000A                 93      MOVE.W #10,D4
+00001134  33C4 0000118C             94      MOVE.W D4,i
+0000113A                            95  L2:
+0000113A  3A39 0000118C             96      MOVE.W i,D5
+00001140  3C3C 0000                 97      MOVE.W #0,D6
+00001144  BA46                      98      CMP.W  D6,D5
+00001146  6E00 000A                 99      BGT    TRUE6
+0000114A  3E3C 0000                100      MOVE.W #0,D7
+0000114E  6000 0006                101      BRA    END7
+00001152                           102  TRUE6:
+00001152  3E3C 0001                103      MOVE.W #1,D7
+00001156                           104  END7:
+00001156  4A47                     105      TST.W  D7
+00001158  6700 0026                106      BEQ    L3
+0000115C  3039 0000118C            107      MOVE.W i,D0
+00001162  3200                     108      MOVE.W D0,D1
+00001164  103C 0003                109      MOVE.B #3,D0
+00001168  4E4F                     110      TRAP   #15
+0000116A  3239 0000118C            111      MOVE.W i,D1
+00001170  343C 0001                112      MOVE.W #1,D2
+00001174  3601                     113      MOVE.W D1,D3
+00001176  9642                     114      SUB.W  D2,D3
+00001178  33C3 0000118C            115      MOVE.W D3,i
+0000117E  60BA                     116      BRA    L2
+00001180                           117  L3:
+00001180                           118  
+00001180  FFFF FFFF                119      SIMHALT
+00001184                           120  
+00001184                           121  * Variables y Constantes
+00001184= 0000                     122  result    DC.W    0    ; variable
+00001186= 0000                     123  sumon1    DC.W    0    ; variable
+00001188= 0000                     124  sumon3    DC.W    0    ; variable
+0000118A= 0000                     125  sumon2    DC.W    0    ; variable
+0000118C= 0000                     126  i    DC.W    0    ; variable
+0000118E= 0000                     127  sumon5    DC.W    0    ; variable
+00001190= 0000                     128  sumon4    DC.W    0    ; variable
+00001192= 0000                     129  sumon6    DC.W    0    ; variable
+00001194                           130  
+00001194                           131      END    START
+
+No errors detected
+No warnings generated
+
+
+SYMBOL TABLE INFORMATION
+Symbol-name         Value
+-------------------------
+AND_END5            111E
+AND_FALSE4          111A
+END1                10E8
+END3                1104
+END7                1156
+I                   118C
+L0                  1130
+L2                  113A
+L3                  1180
+RESULT              1184
+START               1000
+SUMON1              1186
+SUMON2              118A
+SUMON3              1188
+SUMON4              1190
+SUMON5              118E
+SUMON6              1192
+TRUE0               10E4
+TRUE2               1100
+TRUE6               1152
